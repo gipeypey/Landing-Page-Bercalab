@@ -1,0 +1,76 @@
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+
+:root{color-scheme:dark;--bg:#0a0e16;--card:#121926;--tile:#1a2234;--line:#242e42;--ink:#e9edf7;--soft:#98a3b8;--red:#ee0000;--coral:#ff4d4a;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+h1,h2{font-weight:700;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(40px,5.2vw,68px)}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:23px;font-weight:700;line-height:1.25}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(56px,7vw,96px) max(20px,calc((100vw - 1200px)/2),5vw)}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:20px;top:12px;z-index:1;padding:10px 16px;background:var(--ink);color:var(--bg)}
+.eyebrow{margin-bottom:14px;color:var(--coral);font:600 16px/1.4 var(--mono);letter-spacing:.1em}
+
+/* faint grid behind the header and hero, as on the slide cover */
+.cover{background:linear-gradient(#151c2a 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,#151c2a 1px,transparent 1px) 0 0/72px 72px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:24px}
+.mark{display:inline-flex;align-items:center;min-height:44px;padding-inline:20px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--soft);font:600 17px var(--mono);letter-spacing:.1em;text-decoration:none}
+nav a{display:flex;align-items:center;min-height:44px;padding-inline:12px;color:var(--soft);text-decoration:none}
+.mark:hover,nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(16px,2vw,32px) clamp(56px,6vw,88px)}
+.lead{max-width:32em;margin-top:24px;color:var(--soft);font-size:20px}
+.meta{margin-top:24px;color:var(--soft);font:500 15px/1.6 var(--mono);letter-spacing:.06em}
+.button{display:inline-flex;align-items:center;min-height:52px;margin-top:36px;padding-inline:26px;border-radius:4px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.button:hover{background:#c90000}
+.layers{display:block;width:100%;max-width:580px;max-height:76vh;margin-inline:auto}
+.layers text{font:600 18px var(--mono);letter-spacing:.04em}
+
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(32px,4vw,52px)}
+.groups article{padding:28px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.groups .key{border-color:var(--red)}
+.num{display:block;margin-bottom:12px;color:var(--coral);font:700 34px/1 var(--mono)}
+.groups p,.more{color:var(--soft)}
+.groups p{margin-top:6px}
+.groups ul{margin-top:20px}
+.groups li{display:flex;align-items:center;gap:16px;min-height:64px;padding-block:10px;border-top:1px solid var(--line);font-weight:600;line-height:1.3}
+.logo{flex:none;display:grid;place-items:center;width:72px;height:44px;border-radius:4px;background:var(--tile)}
+.logo img{display:block}
+.key{grid-column:span 2}
+.key ul{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.more{margin-top:32px}
+
+footer{display:flex;justify-content:space-between;gap:16px 64px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer.band{padding-block:36px}
+footer p:last-child{max-width:36em}
+footer strong{color:var(--ink)}
+
+@media(min-width:1001px){
+  .wide{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr 1fr;gap:28px;align-items:center}
+  .wide .num{margin:0}
+  .wide ul{margin:0}
+  .wide li{border:0;padding:0}
+}
+@media(max-width:1000px){.groups{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr}
+  .layers{max-height:none}
+  footer{flex-direction:column}
+}
+@media(max-width:620px){
+  .groups{grid-template-columns:1fr}
+  .key{grid-column:auto}
+  .key ul{grid-template-columns:1fr}
+  .groups article{padding:24px 20px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .sweep{transform-origin:250px 265px;animation:sweep 14s linear infinite}
+  @keyframes sweep{to{transform:rotate(360deg)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

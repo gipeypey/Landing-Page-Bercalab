@@ -1,0 +1,22 @@
+{
+	admin off
+	# The VIP forwards TCP only, so HTTP/3 (UDP) stays off.
+	servers {
+		protocols h1 h2
+	}
+}
+
+{$SITE_ADDRESS:bercalab.my.id} {
+	root * /srv
+	encode zstd gzip
+	file_server
+
+	header {
+		Content-Security-Policy "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+	@fonts path /fonts/*
+	header @fonts Cache-Control "public, max-age=2592000"
+}
