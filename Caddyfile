@@ -1,12 +1,17 @@
 {
 	admin off
+	# The certificate comes from Cloudflare, so Caddy never requests its own.
+	auto_https disable_certs
 	# The VIP forwards TCP only, so HTTP/3 (UDP) stays off.
 	servers {
 		protocols h1 h2
 	}
 }
 
-{$SITE_ADDRESS:bercalab.my.id} {
+bercalab.my.id {
+	# Cloudflare Origin Certificate, trusted by Cloudflare only.
+	tls /certs/origin.pem /certs/origin.key
+
 	root * /srv
 	encode zstd gzip
 	file_server
