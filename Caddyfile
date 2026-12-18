@@ -1,6 +1,6 @@
 {
 	admin off
-	# The certificate comes from Cloudflare, so Caddy never requests its own.
+	# Certificates are supplied from outside, so Caddy never requests its own.
 	auto_https disable_certs
 	# The VIP forwards TCP only, so HTTP/3 (UDP) stays off.
 	servers {
@@ -8,10 +8,7 @@
 	}
 }
 
-bercalab.my.id {
-	# Cloudflare Origin Certificate, trusted by Cloudflare only.
-	tls /certs/origin.pem /certs/origin.key
-
+(site) {
 	root * /srv
 	encode zstd gzip
 	file_server
@@ -24,4 +21,15 @@ bercalab.my.id {
 	}
 	@fonts path /fonts/*
 	header @fonts Cache-Control "public, max-age=2592000"
+}
+
+# Plain HTTP for the FortiGate, which terminates TLS (HTTP_PORT on the VM).
+http://bercalab.my.id {
+	import site
+}
+
+# Direct HTTPS with the Cloudflare Origin Certificate (HTTPS_PORT on the VM).
+bercalab.my.id {
+	tls /certs/origin.pem /certs/origin.key
+	import site
 }
