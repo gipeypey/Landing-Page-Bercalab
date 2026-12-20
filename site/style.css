@@ -22,6 +22,7 @@ a{color:inherit}
 .cover{background:linear-gradient(#151c2a 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,#151c2a 1px,transparent 1px) 0 0/72px 72px;border-bottom:1px solid var(--line)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:24px}
 .mark{display:inline-flex;align-items:center;min-height:44px;padding-inline:20px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--soft);font:600 17px var(--mono);letter-spacing:.1em;text-decoration:none}
+nav{display:flex;gap:8px}
 nav a{display:flex;align-items:center;min-height:44px;padding-inline:12px;color:var(--soft);text-decoration:none}
 .mark:hover,nav a:hover{color:var(--ink)}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(16px,2vw,32px) clamp(56px,6vw,88px)}
