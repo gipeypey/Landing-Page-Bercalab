@@ -13,11 +13,11 @@ a{color:inherit}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:20px;top:12px;z-index:1;padding:10px 16px;background:var(--ink);color:var(--bg)}
 
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px;border-bottom:1px solid var(--line)}
-.mark{font-weight:700;letter-spacing:.14em;text-decoration:none}
-nav{display:flex;gap:8px}
-nav a{display:flex;align-items:center;min-height:44px;padding-inline:12px;color:var(--soft);text-decoration:none}
-nav a:hover,.mark:hover{color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;padding-block:14px;border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;letter-spacing:.14em;color:var(--ink);text-decoration:none;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:0 8px;font-size:14px}
+nav a{display:flex;align-items:center;min-height:44px;padding-inline:10px;color:var(--ink);text-decoration:none}
+nav a:hover,.mark:hover{color:#1a7f4b}
 
 .intro{padding-block:clamp(72px,12vw,176px) clamp(56px,8vw,112px)}
 h1{max-width:14em;font-size:clamp(38px,5vw,76px);font-weight:400;line-height:1.05;letter-spacing:-.03em}
